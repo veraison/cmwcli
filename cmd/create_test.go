@@ -132,3 +132,29 @@ func TestCreateCollection_Stdout(t *testing.T) {
 
 	assert.Equal(t, expected, actual, "Output collection did not have expected contents")
 }
+
+func TestAmendFromRecord(t *testing.T) {
+	//TODO
+}
+func TestAmendFromCollection(t *testing.T) {
+	outFilePath := "out.cbor"
+
+	fs = afero.NewMemMapFs()
+	err := afero.WriteFile(fs, "collection.cbor", testCollection, 0644)
+	err = afero.WriteFile(fs, "cbor-in-3.cbor", testCborIn3, 0644)
+	assert.NoError(t, err)
+	cmd := NewAmendCmd()
+
+	args := []string{"--cmw=collection.cbor", "--evidence=cbor-in-3.cbor", "--label=cbor3", "--output="+ outFilePath}
+	cmd.SetArgs(args)
+
+	err := cmd.Execute()
+	assert.NoError(t, err)
+
+	actual, err := afero.ReadFile(outFilePath)
+	assert.NoError(t, err)
+	expected, err := testExpectedAmendCollection
+	assert.NoError(t, err)
+
+	assert.Equal(t, expected, actual, "Output CMW did not have expected contents")
+}

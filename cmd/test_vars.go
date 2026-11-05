@@ -12,6 +12,9 @@ var (
 	//go:embed testdata/cbor-in-2.cbor
 	testCborIn2 []byte
 
+	//go:embed testdata/cbor-in-3.cbor
+	testCborIn3 []byte
+
 	//go:embed testdata/collection-test.cbor
 	testCollection []byte
 
@@ -20,4 +23,7 @@ var (
 
 	//go:embed testdata/expected-record.cbor
 	testExpectedRecord []byte
+
+	//go:embed testdata/expected-amend-collection.cbor
+	testExpectedAmendCollection []byte
 )
