@@ -76,7 +76,7 @@ func create(cmd *cobra.Command, args []string) error {
 		fmt.Printf("%s", cmwBytes)
 	} else {
 		// Write to file
-		err = os.WriteFile(cmwCreateOutputFile, cmwBytes, 0644)
+		err = os.WriteFile(cmwCreateOutputFile, cmwBytes, 0666)
 		if err != nil {
 			return errors.New("error writing to file")
 		}
