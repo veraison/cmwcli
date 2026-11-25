@@ -9,8 +9,8 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "cmwcli",
-	Short: "Create and modify CMWs with CBOR evidence",
+	Use:     "cmwcli",
+	Short:   "Create and modify CMWs with CBOR evidence",
 	Version: "0.1.0",
 }
 
