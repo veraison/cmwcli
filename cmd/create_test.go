@@ -4,44 +4,56 @@ package cmd
 
 import (
 	"bytes"
+	"github.com/spf13/afero"
 	"github.com/stretchr/testify/assert"
 	"io"
 	"os"
-	"path/filepath"
 	"testing"
 )
 
 func TestCreateRecord(t *testing.T) {
-	tempFilePath := filepath.Join(t.TempDir(), "out.cbor")
+	outFilePath := "out.cbor"
+
+	fs = afero.NewMemMapFs()
+	err := afero.WriteFile(fs, "cbor-in-1.cbor", testCborIn1, 0644)
+	assert.NoError(t, err)
 	cmd := NewCreateCmd()
 
-	args := []string{"--data=evidence:../testdata/cbor-in-1.cbor", "--output=" + tempFilePath}
+	args := []string{"--data=evidence:cbor-in-1.cbor", "--output=" + outFilePath}
 	cmd.SetArgs(args)
 
-	err := cmd.Execute()
+	err = cmd.Execute()
 	assert.NoError(t, err)
 
-	actual, err := os.ReadFile(tempFilePath)
+	actual, err := afero.ReadFile(fs, outFilePath)
 	assert.NoError(t, err)
-	expected, err := os.ReadFile("../testdata/expected-record.cbor")
+	expected := testExpectedRecord
 	assert.NoError(t, err)
 
 	assert.Equal(t, expected, actual, "Output record did not have expected contents")
 }
 
 func TestCreateCollection(t *testing.T) {
-	tempFilePath := filepath.Join(t.TempDir(), "out.cbor")
-	cmd := NewCreateCmd()
+	outFilePath := "out.cbor"
 
-	args := []string{"--data=cbor1:evidence:../testdata/cbor-in-1.cbor", "--data=cbor2:evidence:../testdata/cbor-in-2.cbor", "--output=" + tempFilePath}
+	cmd := NewCreateCmd()
+	fs = afero.NewMemMapFs()
+
+	err := afero.WriteFile(fs, "cbor-in-1.cbor", testCborIn1, 0644)
+	assert.NoError(t, err)
+
+	err = afero.WriteFile(fs, "cbor-in-2.cbor", testCborIn2, 0644)
+	assert.NoError(t, err)
+
+	args := []string{"--data=cbor1:evidence:cbor-in-1.cbor", "--data=cbor2:evidence:cbor-in-2.cbor", "--output=" + outFilePath}
 	cmd.SetArgs(args)
 
-	err := cmd.Execute()
+	err = cmd.Execute()
 	assert.NoError(t, err)
 
-	actual, err := os.ReadFile(tempFilePath)
+	actual, err := afero.ReadFile(fs, outFilePath)
 	assert.NoError(t, err)
-	expected, err := os.ReadFile("../testdata/expected-collection.cbor")
+	expected := testExpectedCollection
 	assert.NoError(t, err)
 
 	assert.Equal(t, expected, actual, "Output collection did not have expected contents")
@@ -55,7 +67,10 @@ func TestCreateRecord_Stdout(t *testing.T) {
 
 	cmd := NewCreateCmd()
 
-	args := []string{"--data=evidence:../testdata/cbor-in-1.cbor"}
+	err = afero.WriteFile(fs, "cbor-in-1.cbor", testCborIn1, 0644)
+	assert.NoError(t, err)
+
+	args := []string{"--data=evidence:cbor-in-1.cbor"}
 	cmd.SetArgs(args)
 
 	os.Stdout = w
@@ -75,8 +90,7 @@ func TestCreateRecord_Stdout(t *testing.T) {
 
 	actual := <-actualC
 
-	expected, err := os.ReadFile("../testdata/expected-record.cbor")
-	assert.NoError(t, err)
+	expected := testExpectedRecord
 
 	assert.Equal(t, expected, actual, "Output record did not have expected contents")
 }
@@ -88,7 +102,13 @@ func TestCreateCollection_Stdout(t *testing.T) {
 
 	cmd := NewCreateCmd()
 
-	args := []string{"--data=cbor1:evidence:../testdata/cbor-in-1.cbor", "--data=cbor2:evidence:../testdata/cbor-in-2.cbor"}
+	err = afero.WriteFile(fs, "cbor-in-1.cbor", testCborIn1, 0644)
+	assert.NoError(t, err)
+
+	err = afero.WriteFile(fs, "cbor-in-2.cbor", testCborIn2, 0644)
+	assert.NoError(t, err)
+
+	args := []string{"--data=cbor1:evidence:cbor-in-1.cbor", "--data=cbor2:evidence:cbor-in-2.cbor"}
 	cmd.SetArgs(args)
 
 	os.Stdout = w
@@ -108,8 +128,7 @@ func TestCreateCollection_Stdout(t *testing.T) {
 	os.Stdout = old
 	actual := <-actualC
 
-	expected, err := os.ReadFile("../testdata/expected-collection.cbor")
-	assert.NoError(t, err)
+	expected := testExpectedCollection
 
 	assert.Equal(t, expected, actual, "Output collection did not have expected contents")
 }

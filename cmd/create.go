@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/spf13/afero"
 	"github.com/spf13/cobra"
 	"github.com/veraison/cmw"
-	"os"
 )
 
 var (
@@ -34,7 +34,7 @@ func create(cmd *cobra.Command, args []string) error {
 	// Convert all files into records
 	recordRefs := []*cmw.CMW{}
 	for _, d := range data {
-		file, err := os.ReadFile(d.filePath)
+		file, err := afero.ReadFile(fs, d.filePath)
 		if err != nil {
 			return fmt.Errorf("error accessing cbor data (%s) in file: %s", d.filePath, err)
 		}
@@ -76,7 +76,7 @@ func create(cmd *cobra.Command, args []string) error {
 		fmt.Printf("%s", cmwBytes)
 	} else {
 		// Write to file
-		err = os.WriteFile(cmwCreateOutputFile, cmwBytes, 0666)
+		err = afero.WriteFile(fs, cmwCreateOutputFile, cmwBytes, 0644)
 		if err != nil {
 			return errors.New("error writing to file")
 		}
