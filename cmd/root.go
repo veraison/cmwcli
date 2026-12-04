@@ -6,8 +6,10 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/spf13/afero"
 )
 
+var fs = afero.NewOsFs()
 var rootCmd = &cobra.Command{
 	Use:   "cmwcli",
 	Short: "Create and modify CMWs with CBOR evidence",
