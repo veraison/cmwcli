@@ -1,4 +1,5 @@
 *.cbor
-!testdata/*
+!cmd/testdata/*
 
 *.swp
+*.swo
