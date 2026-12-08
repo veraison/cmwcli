@@ -1,28 +1,30 @@
-A CLI tool for Concise Message Wrapper.
+# Concise Message Wrapper Command Line Interface
 
-This tool can:
-1. Create a CMW from a set of individual files, with each file containing CBOR Evidence.
-2. Append to existing CMW collections, by passing in file(s) as input.
+In this document we describe how to use CMW Command Line Interface tool `cmwcli` 
 
-Currently in a prototype stage.
+* [Supported Commands](#supported-commands) 
+  * [Create](#create)
 
-To create a record from a single file:
+# Supported Commands
+This section describes all the available commands supported by `cmwcli` tool
 
-`go run main.go create --data file.cbor --output out.cbor`
+## Create
 
-Flags:
-`data` - The file path of the CBOR evidence file to convert into a CMW.
-`output` - The file to write the CMW to.
+Use the `go main.go create` subcommand to create a CBOR-encoded CMW, passing in one or mulitple CBOR evidence files via the `--data` switch (or equivalently its `-d` shorthand):
 
-To create a collection:
+`cmwcli create` can create both a CMW record, and a CMW collection. If only one CBOR evidence file is passed in, then a record will be created.
+```
+$ go run main.go create --data file.cbor
+```
+On success, you should see the contents of the CMW printed to stdout.
+To save this CMW to a file, pass in the `--ouptut` flag:
+```
+$ go run main.go create --data file.cbor --ouput out.cbor
+```
 
-`go run main.go create --data file.cbor --label "label" [--data file2.cbor --label "label2" ...] [--cmwc_t "URI/OID"] --output out.cbor`
-
-Flags:
-`data` - The file path(s) of the CBOR evidence file(s) to add to the CMW collection.
-`label` - The label to prepend to its respective evidence in the CMW.
-`cmwc_t` - (Optional) The URI / OID of the collection.
-`output` - The file to write the CMW to.
-
+To create a CMW collection, each evidence file passed in requires a label. An optional __cmwc_t can also be added like so:
+```
+$ go run main.go craete --data file1.cbor --label "text/plain; charset=utf-8" --data file2.cbor --label "text/plain; charset=utf-8" --cmwc_t "https://example.com"
+```
 For more information, see: https://www.rfc-editor.org/info/rfc9999/#section-6
 
