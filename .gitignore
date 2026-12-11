@@ -1,5 +1,11 @@
+# Files generated when determining test coverage
+cover.out
+tools-bin
+
+# Generated cbor files, excluding test files
 *.cbor
 !cmd/testdata/*
 
+# Swap files
 *.swp
 *.swo
