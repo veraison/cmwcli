@@ -110,7 +110,7 @@ func checkCmwCreateArgs() error {
 	}
 
 	if len(cmwCreateFiles) > 1 && len(cmwCreateFiles) != len(cmwCreateLabels) {
-		return fmt.Errorf("non-equal amount of files and labels input. Given %d files, but %d labels.", len(cmwCreateFiles), len(cmwCreateLabels))
+		return fmt.Errorf("non-equal amount of files and labels input. Given %d files, but %d labels", len(cmwCreateFiles), len(cmwCreateLabels))
 	}
 
 	return nil

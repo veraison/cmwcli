@@ -63,16 +63,18 @@ func TestCreateRecord_Stdout(t *testing.T) {
 	actualC := make(chan []byte)
 	go func() {
 		var buf bytes.Buffer
-		io.Copy(&buf, r)
+		_, copyErr := io.Copy(&buf, r)
+		assert.NoError(t, copyErr)
 		actualC <- buf.Bytes()
 	}()
 
 	err = cmd.Execute()
 	assert.NoError(t, err)
 
-	w.Close()
-	os.Stdout = old
+	err = w.Close()
+	assert.NoError(t, err)
 
+	os.Stdout = old
 	actual := <-actualC
 
 	expected, err := os.ReadFile("../testdata/expected-record.cbor")
@@ -104,7 +106,9 @@ func TestCreateCollection_Stdout(t *testing.T) {
 	err = cmd.Execute()
 	assert.NoError(t, err)
 
-	w.Close()
+	err = w.Close()
+	assert.NoError(t, err)
+
 	os.Stdout = old
 	actual := <-actualC
 
