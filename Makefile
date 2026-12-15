@@ -4,7 +4,7 @@ export GO111MODULE := on
 export SHELL := /bin/bash
 
 # GOEXPERIMENT needs to be set for 1.26 but not later.
-GO_VERSION := $(shell go env GOVERSION) 
+GO_VERSION := $(shell go env GOVERSION)
 ifneq ($(filter go1.26.%,$(GO_VERSION)),)
 export GOEXPERIMENT := jsonv2
 endif
