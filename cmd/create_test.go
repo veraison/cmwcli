@@ -63,8 +63,8 @@ func TestCreateRecord_Stdout(t *testing.T) {
 	actualC := make(chan []byte)
 	go func() {
 		var buf bytes.Buffer
-		_, copyErr := io.Copy(&buf, r)
-		assert.NoError(t, copyErr)
+		_, err := io.Copy(&buf, r)
+		assert.NoError(t, err)
 		actualC <- buf.Bytes()
 	}()
 
