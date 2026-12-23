@@ -117,6 +117,10 @@ func NewCreateCmd() *cobra.Command {
 }
 
 func parseCmwCreateArgs() ([]data, error) {
+	if len(cmwCreateData) == 0 {
+		return nil, fmt.Errorf("no data inputted")
+	}
+
 	createDataStruct := make([]data, len(cmwCreateData))
 
 	// Case: Creating Record
